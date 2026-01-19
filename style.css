@@ -1,0 +1,214 @@
+:root {
+  --accent: #ff4d6d;
+  --lightpink: #ffe6ee;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto;
+  background: var(--lightpink);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- CENTER ---------- */
+.center {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ---------- ENVELOPE ---------- */
+.envelope {
+  width: 220px;
+  height: 140px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+
+.env-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff4d6d;
+  border-radius: 10px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.env-letter {
+  position: absolute;
+  width: 180px;
+  height: 120px;
+  top: 10px;
+  left: 20px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transform: translateY(0px);
+  transition: transform 1.4s ease;
+}
+
+.env-flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-bottom: 80px solid #ff4d6d;
+  top: -10px;
+  left: 0;
+  transform-origin: center bottom;
+  transition: transform 1.2s ease;
+  box-shadow: 0 12px 18px rgba(0,0,0,0.15);
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .env-letter {
+  transform: translateY(-110px);
+}
+
+/* ---------- LETTER CARD ---------- */
+.letter-card {
+  width: 90%;
+  max-width: 600px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+  padding: 30px;
+  text-align: left;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.card-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #333;
+}
+
+.card-body {
+  color: #444;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.heart {
+  color: var(--accent);
+}
+
+/* ---------- CAKE PAGE ---------- */
+.container {
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.cake-wrap {
+  position: relative;
+  margin: 20px 0;
+}
+
+.cake {
+  font-size: 5rem;
+  cursor: pointer;
+}
+
+.flame {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.flame .outer {
+  width: 16px;
+  height: 32px;
+  background: orange;
+  border-radius: 50%;
+  animation: flicker 0.4s infinite;
+}
+
+.flame .inner {
+  width: 8px;
+  height: 18px;
+  background: yellow;
+  border-radius: 50%;
+  margin: auto;
+  margin-top: -25px;
+}
+
+.flame.out {
+  opacity: 0;
+  transition: 0.4s;
+}
+
+@keyframes flicker {
+  50% { transform: scaleY(0.8); }
+}
+
+/* ---------- METER ---------- */
+.meter {
+  width: 100%;
+  height: 8px;
+  background: #eee;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.meter i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.1s;
+}
+
+/* ---------- BUTTONS ---------- */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}

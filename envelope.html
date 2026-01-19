@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center">
+  <h2 id="msg">I have a little something for you…</h2>
+
+  <div id="envelope" class="envelope hidden">
+    <div class="env-back"></div>
+    <div class="env-letter"></div>
+    <div class="env-flap"></div>
+  </div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("msg").style.display = "none";
+  document.getElementById("envelope").classList.remove("hidden");
+}, 2500);
+
+document.getElementById("envelope").onclick = () => {
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(() => {
+    window.location.href = "letter.html";
+  }, 2500);
+};
+</script>
+
+</body>
+</html>
